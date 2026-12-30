@@ -1,4 +1,5 @@
-OVERSIZED_AUDIO = bytes(5 * 1024 * 1024 + 1)
+LARGEST_AUDIO = bytes(5 * 1024 * 1024)
+OVERSIZED_AUDIO = LARGEST_AUDIO + bytes(1)
 NOT_JSON = {"content": b"not json"}
 SERVICE = {"id": "x", "name": "X", "url": "https://x.local"}
 
@@ -69,6 +70,7 @@ INVALID_REQUESTS = {
     "turn: offset out of range": post("turn", {"text": "ciao", "tz_offset_minutes": 900}),
     "turn: LLM address not configured": post("turn", {"text": "ciao"}),
     "audio turn: empty body": audio(b""),
+    "audio turn: body at the size limit": audio(LARGEST_AUDIO),
     "audio turn: body too large": audio(OVERSIZED_AUDIO),
     "audio turn: latitude not a number": audio(b"wav", latitude="north"),
     "audio turn: longitude not a number": audio(b"wav", longitude="west"),

@@ -6,6 +6,12 @@
       },
       "status": 400
     },
+    "audio turn: body at the size limit": {
+      "body": {
+        "error": "GENIUS_STT_URL is not configured"
+      },
+      "status": 400
+    },
     "audio turn: body too large": {
       "body": {
         "error": "audio payload too large"
@@ -441,6 +447,278 @@
         }
       },
       "description": "Record a passive event (place_visit, voice_turn, dismissal, feedback) idempotently."
+    }
+  },
+  "mcp_calls": {
+    "distill_day": {
+      "content": [
+        {
+          "day": "2030-06-15",
+          "discovered_places": [
+            {
+              "latitude": null,
+              "longitude": null,
+              "name": "Casa",
+              "place_id": "auto-casa",
+              "radius_meters": 120.0,
+              "source": "auto",
+              "wifi_ssid": "CasaNet"
+            },
+            {
+              "latitude": 45.07,
+              "longitude": 7.68,
+              "name": "Luogo abituale 1",
+              "place_id": "auto-place-1",
+              "radius_meters": 120.0,
+              "source": "auto",
+              "wifi_ssid": null
+            }
+          ],
+          "summary": "- 09:00 (Coop): Devo fare la spesa\n- 11:50: Aggiungi il latte alla spesa\n- 11:55: Accendi la luce in salotto\n- 12:00 (Coop): Compra il pane",
+          "synced_to_omnesis": false,
+          "turns_distilled": 4
+        }
+      ],
+      "isError": false
+    },
+    "forget_today": {
+      "content": [
+        {
+          "day": "2030-06-15",
+          "deleted_events": 8
+        }
+      ],
+      "isError": false
+    },
+    "forget_today with a day": {
+      "content": [
+        {
+          "day": "2030-06-13",
+          "deleted_events": 2
+        }
+      ],
+      "isError": false
+    },
+    "get_context": {
+      "content": [
+        {
+          "active_domains": [
+            "shopping",
+            "home"
+          ],
+          "active_services": [
+            {
+              "domains": [],
+              "enabled": true,
+              "has_token": false,
+              "id": "casa-mcp",
+              "name": "Home Assistant",
+              "places": [],
+              "updated_at": "<time>",
+              "url": "https://casa.local/mcp"
+            },
+            {
+              "domains": [
+                "shopping"
+              ],
+              "enabled": true,
+              "has_token": true,
+              "id": "spesa-mcp",
+              "name": "Spesa",
+              "places": [
+                "Coop"
+              ],
+              "updated_at": "<time>",
+              "url": "https://spesa.local/mcp"
+            }
+          ],
+          "current_place": "Coop",
+          "day": "2030-06-15",
+          "devices": [
+            {
+              "device_id": "mcp",
+              "kind": "mobile",
+              "last_place": "Coop",
+              "last_seen_ms": 1907755200000
+            },
+            {
+              "device_id": "pc",
+              "kind": "desktop",
+              "last_place": null,
+              "last_seen_ms": 1907755080000
+            },
+            {
+              "device_id": "unknown",
+              "kind": "mobile",
+              "last_place": null,
+              "last_seen_ms": 1907755020000
+            },
+            {
+              "device_id": "manent-ring",
+              "kind": "mobile",
+              "last_place": "Coop",
+              "last_seen_ms": 1907754900000
+            },
+            {
+              "device_id": "phone",
+              "kind": "mobile",
+              "last_place": "Coop",
+              "last_seen_ms": 1907742600000
+            }
+          ],
+          "earlier_day_notes": [
+            "[09:00 @ Coop] User: Devo fare la spesa -> Assistant: Va bene, è in lista."
+          ],
+          "known_places": [
+            {
+              "id": "coop",
+              "latitude": 43.8,
+              "longitude": 11.2,
+              "name": "Coop",
+              "radius_meters": 200.0,
+              "source": "user",
+              "updated_at": "<time>",
+              "wifi_ssid": "CoopGuest"
+            }
+          ],
+          "omnesis_memories": [],
+          "privacy_paused": false,
+          "profile_hints": [
+            "Active habits: shopping, home",
+            "Do not proactively suggest: fitness"
+          ],
+          "quiet_hours": false,
+          "recent_turns": [
+            {
+              "assistant_text": "Fatto.",
+              "place": null,
+              "timestamp_ms": 1907754600000,
+              "user_text": "Aggiungi il latte alla spesa"
+            },
+            {
+              "assistant_text": "Ho acceso la luce.",
+              "place": null,
+              "timestamp_ms": 1907754900000,
+              "user_text": "Accendi la luce in salotto"
+            },
+            {
+              "assistant_text": "Va bene.",
+              "place": "Coop",
+              "timestamp_ms": 1907755200000,
+              "user_text": "Compra il pane"
+            }
+          ],
+          "suppressed_domains": [
+            "fitness"
+          ]
+        }
+      ],
+      "isError": false
+    },
+    "list_places": {
+      "content": [
+        {
+          "id": "coop",
+          "latitude": 43.8,
+          "longitude": 11.2,
+          "name": "Coop",
+          "radius_meters": 200.0,
+          "source": "user",
+          "updated_at": "<time>",
+          "wifi_ssid": "CoopGuest"
+        }
+      ],
+      "isError": false,
+      "structuredContent": {
+        "result": [
+          {
+            "id": "coop",
+            "latitude": 43.8,
+            "longitude": 11.2,
+            "name": "Coop",
+            "radius_meters": 200.0,
+            "source": "user",
+            "updated_at": "<time>",
+            "wifi_ssid": "CoopGuest"
+          }
+        ]
+      }
+    },
+    "list_services": {
+      "content": [
+        {
+          "domains": [],
+          "enabled": true,
+          "has_token": false,
+          "id": "casa-mcp",
+          "name": "Home Assistant",
+          "places": [],
+          "updated_at": "<time>",
+          "url": "https://casa.local/mcp"
+        },
+        {
+          "domains": [
+            "shopping"
+          ],
+          "enabled": true,
+          "has_token": true,
+          "id": "spesa-mcp",
+          "name": "Spesa",
+          "places": [
+            "Coop"
+          ],
+          "updated_at": "<time>",
+          "url": "https://spesa.local/mcp"
+        }
+      ],
+      "isError": false,
+      "structuredContent": {
+        "result": [
+          {
+            "domains": [],
+            "enabled": true,
+            "has_token": false,
+            "id": "casa-mcp",
+            "name": "Home Assistant",
+            "places": [],
+            "updated_at": "<time>",
+            "url": "https://casa.local/mcp"
+          },
+          {
+            "domains": [
+              "shopping"
+            ],
+            "enabled": true,
+            "has_token": true,
+            "id": "spesa-mcp",
+            "name": "Spesa",
+            "places": [
+              "Coop"
+            ],
+            "updated_at": "<time>",
+            "url": "https://spesa.local/mcp"
+          }
+        ]
+      }
+    },
+    "pause_learning": {
+      "content": [
+        {
+          "paused": true,
+          "paused_until_ms": 1907757900000
+        }
+      ],
+      "isError": false
+    },
+    "record_event": {
+      "content": [
+        {
+          "accepted": 1,
+          "duplicates": 0,
+          "skipped_privacy_pause": 0
+        }
+      ],
+      "isError": false
     }
   },
   "routes": {

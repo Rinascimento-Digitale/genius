@@ -5,8 +5,8 @@ PAST_DAYS = (4, 3, 2)
 
 
 class NoonClock:
-    def __init__(self) -> None:
-        now = datetime.now(UTC)
+    def __init__(self, now: datetime | None = None) -> None:
+        now = now or datetime.now(UTC)
         self.offset_minutes = NOON_IN_MINUTES - (now.hour * 60 + now.minute)
         local_now = now.astimezone(timezone(timedelta(minutes=self.offset_minutes)))
         self.midnight = local_now.replace(hour=0, minute=0, second=0, microsecond=0)
@@ -15,8 +15,14 @@ class NoonClock:
         moment = self.midnight - timedelta(days=days_ago) + timedelta(hours=hour, minutes=minute)
         return int(moment.timestamp() * 1000)
 
+    def day(self, days_ago: int = 0) -> str:
+        return (self.midnight - timedelta(days=days_ago)).date().isoformat()
+
+    def day_of(self, timestamp_ms: int) -> str:
+        return datetime.fromtimestamp(timestamp_ms / 1000, tz=self.midnight.tzinfo).date().isoformat()
+
     def seeded_days(self) -> set[str]:
-        return {(self.midnight - timedelta(days=days_ago)).date().isoformat() for days_ago in range(-1, 6)}
+        return {self.day(days_ago) for days_ago in range(-1, 6)}
 
 
 def event(event_id: str, kind: str, timestamp_ms: int, payload: dict, **fields: str) -> dict:

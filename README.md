@@ -15,6 +15,9 @@ Genius sits between your **edge devices** (wearables like Manent, phones, deskto
 
 ```bash
 uv sync
+uv run ruff check
+uv run ruff format --check
+uv run mypy src
 uv run pytest
 uv run genius serve --port 8770
 ```

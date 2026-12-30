@@ -486,7 +486,7 @@ def _llm_endpoint(base_url: str) -> str:
 
 def _stt_endpoint(base_url: str) -> str:
     u = base_url.strip().rstrip("/")
-    if u.endswith("/audio/transcriptions") or u.endswith("/inference"):
+    if u.endswith(("/audio/transcriptions", "/inference")):
         return u
     return u.removesuffix("/v1") + "/v1/audio/transcriptions"
 

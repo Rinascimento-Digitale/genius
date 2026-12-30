@@ -1,6 +1,6 @@
 """Tests for GeniusEngine: idempotency, multi-device sync, privacy pause/forget, and Omnesis bridge."""
 
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 from genius.db import GeniusDB
@@ -35,8 +35,8 @@ def test_idempotent_ingestion_and_multi_device_context(tmp_path: Path):
         places=["Casa", "Coop"],
     )
 
-    t1 = int(datetime(2026, 12, 21, 10, 0, tzinfo=timezone.utc).timestamp() * 1000)
-    t2 = int(datetime(2026, 12, 21, 12, 0, tzinfo=timezone.utc).timestamp() * 1000)
+    t1 = int(datetime(2026, 12, 21, 10, 0, tzinfo=UTC).timestamp() * 1000)
+    t2 = int(datetime(2026, 12, 21, 12, 0, tzinfo=UTC).timestamp() * 1000)
 
     ev = {
         "event_id": "evt-001",
@@ -71,7 +71,7 @@ def test_idempotent_ingestion_and_multi_device_context(tmp_path: Path):
 def test_privacy_pause_and_forget_day(tmp_path: Path):
     db = GeniusDB(tmp_path / "genius.db")
     engine = GeniusEngine(db)
-    t0 = int(datetime(2026, 12, 21, 15, 0, tzinfo=timezone.utc).timestamp() * 1000)
+    t0 = int(datetime(2026, 12, 21, 15, 0, tzinfo=UTC).timestamp() * 1000)
 
     engine.pause_learning(60, now_ms=t0)
     res = engine.ingest_events(

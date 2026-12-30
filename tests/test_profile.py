@@ -1,6 +1,6 @@
 """Tests for living profile decay, quiet hours, and capability routing."""
 
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 from genius.profile import build_profile_hints, decayed_score, is_quiet_hours
 from genius.router import select_services
@@ -22,8 +22,8 @@ def test_profile_decay_and_suppression():
 
 
 def test_quiet_hours():
-    late = int(datetime(2026, 12, 21, 23, 0, tzinfo=timezone.utc).timestamp() * 1000)
-    noon = int(datetime(2026, 12, 21, 12, 0, tzinfo=timezone.utc).timestamp() * 1000)
+    late = int(datetime(2026, 12, 21, 23, 0, tzinfo=UTC).timestamp() * 1000)
+    noon = int(datetime(2026, 12, 21, 12, 0, tzinfo=UTC).timestamp() * 1000)
     assert is_quiet_hours(late) is True
     assert is_quiet_hours(noon) is False
 

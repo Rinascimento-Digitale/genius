@@ -154,7 +154,7 @@ class GeniusEngine:
             domain = str(payload.get("domain") or "").strip().lower()
             if not domain:
                 spoken = detect_domains(str(payload.get("text") or ""), place=None)
-                domain = sorted(spoken)[0] if spoken else "general"
+                domain = min(spoken) if spoken else "general"
             self.db.increment_dismissal(domain, ts_ms)
             return
 
@@ -162,7 +162,7 @@ class GeniusEngine:
             user_text = str(payload.get("user_text") or "")
             if is_dismissal(user_text):
                 spoken = detect_domains(user_text, place=None)
-                domain = sorted(spoken)[0] if spoken else "general"
+                domain = min(spoken) if spoken else "general"
                 self.db.increment_dismissal(domain, ts_ms)
                 return
             for domain in detect_domains(user_text, place=place):

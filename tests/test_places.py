@@ -1,12 +1,12 @@
 """Tests for passive place discovery, resolution, and OSM Nominatim parsing."""
 
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 from genius.places import discover_new_places, parse_nominatim_name, resolve_place
 
 
 def _ts(year: int, month: int, day: int, hour: int, minute: int = 0) -> int:
-    return int(datetime(year, month, day, hour, minute, tzinfo=timezone.utc).timestamp() * 1000)
+    return int(datetime(year, month, day, hour, minute, tzinfo=UTC).timestamp() * 1000)
 
 
 def test_discover_home_and_recurring_gps_without_duplicates():

@@ -178,11 +178,7 @@ def discover_new_places(
             continue
         avg_lat = sum(float(ev["payload"]["latitude"]) for ev in cl) / len(cl)
         avg_lon = sum(float(ev["payload"]["longitude"]) for ev in cl) / len(cl)
-        cl_ssids = {
-            clean_ssid(ev["payload"].get("wifi_ssid")).lower()
-            for ev in cl
-            if clean_ssid(ev["payload"].get("wifi_ssid"))
-        }
+        cl_ssids = {cluster_ssid.lower() for ev in cl if (cluster_ssid := clean_ssid(ev["payload"].get("wifi_ssid")))}
         cl_names = {ev["place"].strip().lower() for ev in cl if ev.get("place")}
 
         already_known = False

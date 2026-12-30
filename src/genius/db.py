@@ -5,10 +5,10 @@ from __future__ import annotations
 import json
 import os
 import sqlite3
+from collections.abc import Iterator
 from contextlib import contextmanager
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
-from typing import Iterator
 
 DEFAULT_DB_PATH = Path(os.environ.get("GENIUS_DB_PATH", Path.home() / ".local" / "share" / "genius" / "genius.db"))
 
@@ -84,7 +84,7 @@ CREATE TABLE IF NOT EXISTS settings (
 
 
 def utc_now_iso() -> str:
-    return datetime.now(timezone.utc).isoformat(timespec="seconds")
+    return datetime.now(UTC).isoformat(timespec="seconds")
 
 
 class GeniusDB:

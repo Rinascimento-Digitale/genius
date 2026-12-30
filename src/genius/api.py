@@ -6,6 +6,7 @@ import functools
 import os
 from contextlib import asynccontextmanager
 from pathlib import Path
+from typing import Any
 
 import anyio
 import httpx
@@ -24,10 +25,10 @@ from .turn import ToolRegistryCache, run_audio_turn, run_turn
 MAX_AUDIO_BYTES = 5 * 1024 * 1024  # 5 MiB (~2.5 minutes of 16 kHz mono PCM)
 
 
-def _parse_tz_offset(raw: object) -> int:
+def _parse_tz_offset(raw: Any) -> int:
     if raw is None or raw == "":
         return 0
-    val = int(raw)  # type: ignore[arg-type]
+    val = int(raw)
     if val < -840 or val > 840:
         raise ValueError("tz_offset_minutes must be between -840 and 840")
     return val

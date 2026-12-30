@@ -1,0 +1,1445 @@
+{
+  "invalid_requests": {
+    "audio turn: STT address not configured": {
+      "body": {
+        "error": "GENIUS_STT_URL is not configured"
+      },
+      "status": 400
+    },
+    "audio turn: body too large": {
+      "body": {
+        "error": "audio payload too large"
+      },
+      "status": 413
+    },
+    "audio turn: empty body": {
+      "body": {
+        "error": "empty audio body"
+      },
+      "status": 400
+    },
+    "audio turn: latitude not a number": {
+      "body": {
+        "error": "invalid numeric value for x-genius-latitude"
+      },
+      "status": 400
+    },
+    "audio turn: longitude not a number": {
+      "body": {
+        "error": "invalid numeric value for x-genius-longitude"
+      },
+      "status": 400
+    },
+    "audio turn: offset not a number": {
+      "body": {
+        "error": "invalid literal for int() with base 10: 'abc'"
+      },
+      "status": 400
+    },
+    "context: latitude not a number": {
+      "body": {
+        "error": "invalid numeric value for lat"
+      },
+      "status": 400
+    },
+    "context: longitude not a number": {
+      "body": {
+        "error": "invalid numeric value for lon"
+      },
+      "status": 400
+    },
+    "context: offset not a number": {
+      "body": {
+        "error": "invalid literal for int() with base 10: 'abc'"
+      },
+      "status": 400
+    },
+    "context: offset out of range": {
+      "body": {
+        "error": "tz_offset_minutes must be between -840 and 840"
+      },
+      "status": 400
+    },
+    "distill: body is not an object": {
+      "body": {
+        "error": "expected JSON object"
+      },
+      "status": 400
+    },
+    "distill: not JSON": {
+      "body": {
+        "error": "Expecting value: line 1 column 1 (char 0)"
+      },
+      "status": 400
+    },
+    "distill: offset out of range": {
+      "body": {
+        "error": "tz_offset_minutes must be between -840 and 840"
+      },
+      "status": 400
+    },
+    "events: body is a string": {
+      "body": {
+        "error": "expected list of events"
+      },
+      "status": 400
+    },
+    "events: events is not a list": {
+      "body": {
+        "error": "expected list of events"
+      },
+      "status": 400
+    },
+    "events: not JSON": {
+      "body": {
+        "error": "Expecting value: line 1 column 1 (char 0)"
+      },
+      "status": 400
+    },
+    "events: offset is a list": {
+      "body": {
+        "error": "int() argument must be a string, a bytes-like object or a real number, not 'list'"
+      },
+      "status": 400
+    },
+    "events: offset not a number": {
+      "body": {
+        "error": "invalid literal for int() with base 10: 'abc'"
+      },
+      "status": 400
+    },
+    "events: offset out of range": {
+      "body": {
+        "error": "tz_offset_minutes must be between -840 and 840"
+      },
+      "status": 400
+    },
+    "events: wrong method": {
+      "body": "Not Found",
+      "status": 404
+    },
+    "forget: offset not a number": {
+      "body": {
+        "error": "invalid literal for int() with base 10: 'abc'"
+      },
+      "status": 400
+    },
+    "forget: offset out of range": {
+      "body": {
+        "error": "tz_offset_minutes must be between -840 and 840"
+      },
+      "status": 400
+    },
+    "pause: body is not an object": {
+      "body": {
+        "error": "expected JSON object"
+      },
+      "status": 400
+    },
+    "pause: minutes is null": {
+      "body": {
+        "error": "int() argument must be a string, a bytes-like object or a real number, not 'NoneType'"
+      },
+      "status": 400
+    },
+    "pause: minutes not a number": {
+      "body": {
+        "error": "invalid literal for int() with base 10: 'abc'"
+      },
+      "status": 400
+    },
+    "pause: not JSON": {
+      "body": {
+        "error": "Expecting value: line 1 column 1 (char 0)"
+      },
+      "status": 400
+    },
+    "places: body is not an object": {
+      "body": {
+        "error": "id and name are required"
+      },
+      "status": 400
+    },
+    "places: latitude not a number": {
+      "body": {
+        "error": "invalid numeric value for latitude"
+      },
+      "status": 400
+    },
+    "places: longitude not a number": {
+      "body": {
+        "error": "invalid numeric value for longitude"
+      },
+      "status": 400
+    },
+    "places: missing id": {
+      "body": {
+        "error": "id and name are required"
+      },
+      "status": 400
+    },
+    "places: missing name": {
+      "body": {
+        "error": "id and name are required"
+      },
+      "status": 400
+    },
+    "places: not JSON": {
+      "body": {
+        "error": "Expecting value: line 1 column 1 (char 0)"
+      },
+      "status": 400
+    },
+    "places: radius not a number": {
+      "body": {
+        "error": "invalid numeric value for radius_meters"
+      },
+      "status": 400
+    },
+    "services: body is not an object": {
+      "body": {
+        "error": "id, name, and url are required"
+      },
+      "status": 400
+    },
+    "services: domains are not strings": {
+      "body": {
+        "error": "domains must be a list of strings"
+      },
+      "status": 400
+    },
+    "services: domains is not a list": {
+      "body": {
+        "error": "domains must be a list of strings"
+      },
+      "status": 400
+    },
+    "services: missing id": {
+      "body": {
+        "error": "id, name, and url are required"
+      },
+      "status": 400
+    },
+    "services: missing name": {
+      "body": {
+        "error": "id, name, and url are required"
+      },
+      "status": 400
+    },
+    "services: missing url": {
+      "body": {
+        "error": "id, name, and url are required"
+      },
+      "status": 400
+    },
+    "services: not JSON": {
+      "body": {
+        "error": "Expecting value: line 1 column 1 (char 0)"
+      },
+      "status": 400
+    },
+    "services: places is not a list": {
+      "body": {
+        "error": "places must be a list of strings"
+      },
+      "status": 400
+    },
+    "turn: LLM address not configured": {
+      "body": {
+        "error": "GENIUS_LLM_URL is not configured"
+      },
+      "status": 400
+    },
+    "turn: blank text": {
+      "body": {
+        "error": "text is required"
+      },
+      "status": 400
+    },
+    "turn: body is not an object": {
+      "body": {
+        "error": "text is required"
+      },
+      "status": 400
+    },
+    "turn: latitude not a number": {
+      "body": {
+        "error": "invalid numeric value for latitude"
+      },
+      "status": 400
+    },
+    "turn: longitude not a number": {
+      "body": {
+        "error": "invalid numeric value for longitude"
+      },
+      "status": 400
+    },
+    "turn: missing text": {
+      "body": {
+        "error": "text is required"
+      },
+      "status": 400
+    },
+    "turn: not JSON": {
+      "body": {
+        "error": "Expecting value: line 1 column 1 (char 0)"
+      },
+      "status": 400
+    },
+    "turn: offset out of range": {
+      "body": {
+        "error": "tz_offset_minutes must be between -840 and 840"
+      },
+      "status": 400
+    }
+  },
+  "mcp": {
+    "server": {
+      "instructions": "Personal OS context engine: manages living user profile, semantic places, external capability registry, privacy controls, and optional Omnesis memory sync.",
+      "name": "genius-os"
+    },
+    "tool distill_day": {
+      "arguments": {
+        "day": {
+          "default": null,
+          "required": false,
+          "type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "enable_osm": {
+          "default": false,
+          "required": false,
+          "type": {
+            "type": "boolean"
+          }
+        }
+      },
+      "description": "Run place clustering and daily memory distillation (optionally syncing to Omnesis)."
+    },
+    "tool forget_today": {
+      "arguments": {
+        "day": {
+          "default": null,
+          "required": false,
+          "type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        }
+      },
+      "description": "Erase all stored Genius events and summary for today (or YYYY-MM-DD)."
+    },
+    "tool get_context": {
+      "arguments": {
+        "current_place": {
+          "default": null,
+          "required": false,
+          "type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "query": {
+          "default": "",
+          "required": false,
+          "type": {
+            "type": "string"
+          }
+        }
+      },
+      "description": "Return compact Personal OS context: current place, profile hints, recent turns, and active MCP services."
+    },
+    "tool list_places": {
+      "arguments": {},
+      "description": "List all known and auto-discovered semantic places."
+    },
+    "tool list_services": {
+      "arguments": {},
+      "description": "List registered external MCP servers and services."
+    },
+    "tool pause_learning": {
+      "arguments": {
+        "minutes": {
+          "default": 120,
+          "required": false,
+          "type": {
+            "type": "integer"
+          }
+        }
+      },
+      "description": "Pause Genius learning (Incognito mode) for the given number of minutes (0 resumes)."
+    },
+    "tool record_event": {
+      "arguments": {
+        "device_id": {
+          "default": "mcp",
+          "required": false,
+          "type": {
+            "type": "string"
+          }
+        },
+        "event_id": {
+          "default": null,
+          "required": false,
+          "type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "kind": {
+          "required": true,
+          "type": {
+            "type": "string"
+          }
+        },
+        "payload": {
+          "required": true,
+          "type": {
+            "additionalProperties": true,
+            "type": "object"
+          }
+        },
+        "place": {
+          "default": null,
+          "required": false,
+          "type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        }
+      },
+      "description": "Record a passive event (place_visit, voice_turn, dismissal, feedback) idempotently."
+    }
+  },
+  "routes": {
+    "/genius/audio-turn": [
+      "POST"
+    ],
+    "/genius/context": [
+      "GET"
+    ],
+    "/genius/distill": [
+      "POST"
+    ],
+    "/genius/events": [
+      "POST"
+    ],
+    "/genius/export": [
+      "GET"
+    ],
+    "/genius/places": [
+      "GET",
+      "POST"
+    ],
+    "/genius/privacy/forget": [
+      "DELETE"
+    ],
+    "/genius/privacy/pause": [
+      "POST"
+    ],
+    "/genius/services": [
+      "GET",
+      "POST"
+    ],
+    "/genius/turn": [
+      "POST"
+    ],
+    "/health": [
+      "GET"
+    ]
+  },
+  "valid_requests": {
+    "DELETE /genius/privacy/forget a day": {
+      "body": {
+        "day": "2001-02-03",
+        "deleted_events": 0
+      },
+      "status": 200
+    },
+    "DELETE /genius/privacy/forget today": {
+      "body": {
+        "day": "<time>",
+        "deleted_events": 7
+      },
+      "status": 200
+    },
+    "GET /genius/context by coordinates": {
+      "body": {
+        "active_domains": [
+          "shopping",
+          "home"
+        ],
+        "active_services": [
+          {
+            "domains": [],
+            "enabled": true,
+            "has_token": false,
+            "id": "casa-mcp",
+            "name": "Home Assistant",
+            "places": [],
+            "updated_at": "<time>",
+            "url": "https://casa.local/mcp"
+          },
+          {
+            "domains": [
+              "shopping"
+            ],
+            "enabled": true,
+            "has_token": true,
+            "id": "spesa-mcp",
+            "name": "Spesa",
+            "places": [
+              "Coop"
+            ],
+            "updated_at": "<time>",
+            "url": "https://spesa.local/mcp"
+          }
+        ],
+        "current_place": "Coop",
+        "day": "<time>",
+        "devices": [
+          {
+            "device_id": "pc",
+            "kind": "desktop",
+            "last_place": null,
+            "last_seen_ms": "<time>"
+          },
+          {
+            "device_id": "unknown",
+            "kind": "mobile",
+            "last_place": null,
+            "last_seen_ms": "<time>"
+          },
+          {
+            "device_id": "manent-ring",
+            "kind": "mobile",
+            "last_place": "Coop",
+            "last_seen_ms": "<time>"
+          },
+          {
+            "device_id": "phone",
+            "kind": "mobile",
+            "last_place": "Coop",
+            "last_seen_ms": "<time>"
+          }
+        ],
+        "earlier_day_notes": [
+          "[09:00 @ Coop] User: Devo fare la spesa -> Assistant: Va bene, è in lista."
+        ],
+        "known_places": [
+          {
+            "id": "coop",
+            "latitude": 43.8,
+            "longitude": 11.2,
+            "name": "Coop",
+            "radius_meters": 200.0,
+            "source": "user",
+            "updated_at": "<time>",
+            "wifi_ssid": "CoopGuest"
+          },
+          {
+            "id": "ufficio",
+            "latitude": null,
+            "longitude": null,
+            "name": "Ufficio",
+            "radius_meters": 150.0,
+            "source": "user",
+            "updated_at": "<time>",
+            "wifi_ssid": null
+          }
+        ],
+        "omnesis_memories": [],
+        "privacy_paused": false,
+        "profile_hints": [
+          "Active habits: shopping, home",
+          "Do not proactively suggest: fitness"
+        ],
+        "quiet_hours": false,
+        "recent_turns": [
+          {
+            "assistant_text": "Fatto.",
+            "place": null,
+            "timestamp_ms": "<time>",
+            "user_text": "Aggiungi il latte alla spesa"
+          },
+          {
+            "assistant_text": "Ho acceso la luce.",
+            "place": null,
+            "timestamp_ms": "<time>",
+            "user_text": "Accendi la luce in salotto"
+          }
+        ],
+        "suppressed_domains": [
+          "fitness"
+        ]
+      },
+      "status": 200
+    },
+    "GET /genius/context by place": {
+      "body": {
+        "active_domains": [
+          "shopping",
+          "home"
+        ],
+        "active_services": [
+          {
+            "domains": [],
+            "enabled": true,
+            "has_token": false,
+            "id": "casa-mcp",
+            "name": "Home Assistant",
+            "places": [],
+            "updated_at": "<time>",
+            "url": "https://casa.local/mcp"
+          },
+          {
+            "domains": [
+              "shopping"
+            ],
+            "enabled": true,
+            "has_token": true,
+            "id": "spesa-mcp",
+            "name": "Spesa",
+            "places": [
+              "Coop"
+            ],
+            "updated_at": "<time>",
+            "url": "https://spesa.local/mcp"
+          }
+        ],
+        "current_place": "Coop",
+        "day": "<time>",
+        "devices": [
+          {
+            "device_id": "pc",
+            "kind": "desktop",
+            "last_place": null,
+            "last_seen_ms": "<time>"
+          },
+          {
+            "device_id": "unknown",
+            "kind": "mobile",
+            "last_place": null,
+            "last_seen_ms": "<time>"
+          },
+          {
+            "device_id": "manent-ring",
+            "kind": "mobile",
+            "last_place": "Coop",
+            "last_seen_ms": "<time>"
+          },
+          {
+            "device_id": "phone",
+            "kind": "mobile",
+            "last_place": "Coop",
+            "last_seen_ms": "<time>"
+          }
+        ],
+        "earlier_day_notes": [
+          "[09:00 @ Coop] User: Devo fare la spesa -> Assistant: Va bene, è in lista."
+        ],
+        "known_places": [
+          {
+            "id": "coop",
+            "latitude": 43.8,
+            "longitude": 11.2,
+            "name": "Coop",
+            "radius_meters": 200.0,
+            "source": "user",
+            "updated_at": "<time>",
+            "wifi_ssid": "CoopGuest"
+          },
+          {
+            "id": "ufficio",
+            "latitude": null,
+            "longitude": null,
+            "name": "Ufficio",
+            "radius_meters": 150.0,
+            "source": "user",
+            "updated_at": "<time>",
+            "wifi_ssid": null
+          }
+        ],
+        "omnesis_memories": [],
+        "privacy_paused": false,
+        "profile_hints": [
+          "Active habits: shopping, home",
+          "Do not proactively suggest: fitness"
+        ],
+        "quiet_hours": false,
+        "recent_turns": [
+          {
+            "assistant_text": "Fatto.",
+            "place": null,
+            "timestamp_ms": "<time>",
+            "user_text": "Aggiungi il latte alla spesa"
+          },
+          {
+            "assistant_text": "Ho acceso la luce.",
+            "place": null,
+            "timestamp_ms": "<time>",
+            "user_text": "Accendi la luce in salotto"
+          }
+        ],
+        "suppressed_domains": [
+          "fitness"
+        ]
+      },
+      "status": 200
+    },
+    "GET /genius/context by wifi": {
+      "body": {
+        "active_domains": [
+          "shopping",
+          "home"
+        ],
+        "active_services": [
+          {
+            "domains": [],
+            "enabled": true,
+            "has_token": false,
+            "id": "casa-mcp",
+            "name": "Home Assistant",
+            "places": [],
+            "updated_at": "<time>",
+            "url": "https://casa.local/mcp"
+          },
+          {
+            "domains": [
+              "shopping"
+            ],
+            "enabled": true,
+            "has_token": true,
+            "id": "spesa-mcp",
+            "name": "Spesa",
+            "places": [
+              "Coop"
+            ],
+            "updated_at": "<time>",
+            "url": "https://spesa.local/mcp"
+          }
+        ],
+        "current_place": "Coop",
+        "day": "<time>",
+        "devices": [
+          {
+            "device_id": "pc",
+            "kind": "desktop",
+            "last_place": null,
+            "last_seen_ms": "<time>"
+          },
+          {
+            "device_id": "unknown",
+            "kind": "mobile",
+            "last_place": null,
+            "last_seen_ms": "<time>"
+          },
+          {
+            "device_id": "manent-ring",
+            "kind": "mobile",
+            "last_place": "Coop",
+            "last_seen_ms": "<time>"
+          },
+          {
+            "device_id": "phone",
+            "kind": "mobile",
+            "last_place": "Coop",
+            "last_seen_ms": "<time>"
+          }
+        ],
+        "earlier_day_notes": [
+          "[09:00 @ Coop] User: Devo fare la spesa -> Assistant: Va bene, è in lista."
+        ],
+        "known_places": [
+          {
+            "id": "coop",
+            "latitude": 43.8,
+            "longitude": 11.2,
+            "name": "Coop",
+            "radius_meters": 200.0,
+            "source": "user",
+            "updated_at": "<time>",
+            "wifi_ssid": "CoopGuest"
+          },
+          {
+            "id": "ufficio",
+            "latitude": null,
+            "longitude": null,
+            "name": "Ufficio",
+            "radius_meters": 150.0,
+            "source": "user",
+            "updated_at": "<time>",
+            "wifi_ssid": null
+          }
+        ],
+        "omnesis_memories": [],
+        "privacy_paused": false,
+        "profile_hints": [
+          "Active habits: shopping, home",
+          "Do not proactively suggest: fitness"
+        ],
+        "quiet_hours": false,
+        "recent_turns": [
+          {
+            "assistant_text": "Fatto.",
+            "place": null,
+            "timestamp_ms": "<time>",
+            "user_text": "Aggiungi il latte alla spesa"
+          },
+          {
+            "assistant_text": "Ho acceso la luce.",
+            "place": null,
+            "timestamp_ms": "<time>",
+            "user_text": "Accendi la luce in salotto"
+          }
+        ],
+        "suppressed_domains": [
+          "fitness"
+        ]
+      },
+      "status": 200
+    },
+    "GET /genius/context while paused": {
+      "body": {
+        "active_domains": [
+          "shopping",
+          "home"
+        ],
+        "active_services": [
+          {
+            "domains": [],
+            "enabled": true,
+            "has_token": false,
+            "id": "casa-mcp",
+            "name": "Home Assistant",
+            "places": [],
+            "updated_at": "<time>",
+            "url": "https://casa.local/mcp"
+          },
+          {
+            "domains": [
+              "shopping"
+            ],
+            "enabled": true,
+            "has_token": true,
+            "id": "spesa-mcp",
+            "name": "Spesa",
+            "places": [
+              "Coop"
+            ],
+            "updated_at": "<time>",
+            "url": "https://spesa.local/mcp"
+          }
+        ],
+        "current_place": null,
+        "day": "<time>",
+        "devices": [
+          {
+            "device_id": "pc",
+            "kind": "desktop",
+            "last_place": null,
+            "last_seen_ms": "<time>"
+          },
+          {
+            "device_id": "unknown",
+            "kind": "mobile",
+            "last_place": null,
+            "last_seen_ms": "<time>"
+          },
+          {
+            "device_id": "manent-ring",
+            "kind": "mobile",
+            "last_place": "Coop",
+            "last_seen_ms": "<time>"
+          },
+          {
+            "device_id": "phone",
+            "kind": "mobile",
+            "last_place": "Coop",
+            "last_seen_ms": "<time>"
+          }
+        ],
+        "earlier_day_notes": [],
+        "known_places": [
+          {
+            "id": "coop",
+            "latitude": 43.8,
+            "longitude": 11.2,
+            "name": "Coop",
+            "radius_meters": 200.0,
+            "source": "user",
+            "updated_at": "<time>",
+            "wifi_ssid": "CoopGuest"
+          },
+          {
+            "id": "ufficio",
+            "latitude": null,
+            "longitude": null,
+            "name": "Ufficio",
+            "radius_meters": 150.0,
+            "source": "user",
+            "updated_at": "<time>",
+            "wifi_ssid": null
+          },
+          {
+            "id": "auto-casa",
+            "latitude": null,
+            "longitude": null,
+            "name": "Casa",
+            "radius_meters": 120.0,
+            "source": "auto",
+            "updated_at": "<time>",
+            "wifi_ssid": "CasaNet"
+          },
+          {
+            "id": "auto-place-1",
+            "latitude": 45.07,
+            "longitude": 7.68,
+            "name": "Luogo abituale 1",
+            "radius_meters": 120.0,
+            "source": "auto",
+            "updated_at": "<time>",
+            "wifi_ssid": null
+          }
+        ],
+        "omnesis_memories": [],
+        "privacy_paused": true,
+        "profile_hints": [
+          "Active habits: shopping, home",
+          "Do not proactively suggest: fitness"
+        ],
+        "quiet_hours": false,
+        "recent_turns": [],
+        "suppressed_domains": [
+          "fitness"
+        ]
+      },
+      "status": 200
+    },
+    "GET /genius/export": {
+      "body": {
+        "capabilities": [
+          {
+            "domain": "shopping",
+            "last_used_ms": "<time>",
+            "score": 1.9973,
+            "uses": 2
+          },
+          {
+            "domain": "home",
+            "last_used_ms": "<time>",
+            "score": 1.0,
+            "uses": 1
+          }
+        ],
+        "daily_summaries": [
+          {
+            "created_at": "<time>",
+            "day": "<time>",
+            "summary": "- 09:00 (Coop): Devo fare la spesa\n- 11:50: Aggiungi il latte alla spesa\n- 11:55: Accendi la luce in salotto",
+            "synced_to_omnesis": 0
+          }
+        ],
+        "devices": [
+          {
+            "device_id": "pc",
+            "kind": "desktop",
+            "last_place": null,
+            "last_seen_ms": "<time>"
+          },
+          {
+            "device_id": "unknown",
+            "kind": "mobile",
+            "last_place": null,
+            "last_seen_ms": "<time>"
+          },
+          {
+            "device_id": "manent-ring",
+            "kind": "mobile",
+            "last_place": "Coop",
+            "last_seen_ms": "<time>"
+          },
+          {
+            "device_id": "phone",
+            "kind": "mobile",
+            "last_place": "Coop",
+            "last_seen_ms": "<time>"
+          }
+        ],
+        "dismissals": {
+          "fitness": 2
+        },
+        "events": [
+          {
+            "day": "<time>",
+            "device_id": "phone",
+            "event_id": "gps-4",
+            "kind": "place_visit",
+            "payload": {
+              "latitude": 45.07,
+              "longitude": 7.68
+            },
+            "place": null,
+            "timestamp_ms": "<time>"
+          },
+          {
+            "day": "<time>",
+            "device_id": "phone",
+            "event_id": "night-4",
+            "kind": "place_visit",
+            "payload": {
+              "wifi_ssid": "CasaNet"
+            },
+            "place": null,
+            "timestamp_ms": "<time>"
+          },
+          {
+            "day": "<time>",
+            "device_id": "phone",
+            "event_id": "gps-3",
+            "kind": "place_visit",
+            "payload": {
+              "latitude": 45.07,
+              "longitude": 7.68
+            },
+            "place": null,
+            "timestamp_ms": "<time>"
+          },
+          {
+            "day": "<time>",
+            "device_id": "phone",
+            "event_id": "night-3",
+            "kind": "place_visit",
+            "payload": {
+              "wifi_ssid": "CasaNet"
+            },
+            "place": null,
+            "timestamp_ms": "<time>"
+          },
+          {
+            "day": "<time>",
+            "device_id": "phone",
+            "event_id": "gps-2",
+            "kind": "place_visit",
+            "payload": {
+              "latitude": 45.07,
+              "longitude": 7.68
+            },
+            "place": null,
+            "timestamp_ms": "<time>"
+          },
+          {
+            "day": "<time>",
+            "device_id": "phone",
+            "event_id": "night-2",
+            "kind": "place_visit",
+            "payload": {
+              "wifi_ssid": "CasaNet"
+            },
+            "place": null,
+            "timestamp_ms": "<time>"
+          },
+          {
+            "day": "<time>",
+            "device_id": "phone",
+            "event_id": "coop-visit",
+            "kind": "place_visit",
+            "payload": {
+              "latitude": 43.8,
+              "longitude": 11.2
+            },
+            "place": "Coop",
+            "timestamp_ms": "<time>"
+          },
+          {
+            "day": "<time>",
+            "device_id": "manent-ring",
+            "event_id": "turn-morning",
+            "kind": "voice_turn",
+            "payload": {
+              "assistant_text": "Va bene, è in lista.",
+              "user_text": "Devo fare la spesa"
+            },
+            "place": "Coop",
+            "timestamp_ms": "<time>"
+          },
+          {
+            "day": "<time>",
+            "device_id": "manent-ring",
+            "event_id": "turn-recent",
+            "kind": "voice_turn",
+            "payload": {
+              "assistant_text": "Fatto.",
+              "user_text": "Aggiungi il latte alla spesa"
+            },
+            "place": null,
+            "timestamp_ms": "<time>"
+          },
+          {
+            "day": "<time>",
+            "device_id": "manent-ring",
+            "event_id": "turn-lights",
+            "kind": "voice_turn",
+            "payload": {
+              "assistant_text": "Ho acceso la luce.",
+              "user_text": "Accendi la luce in salotto"
+            },
+            "place": null,
+            "timestamp_ms": "<time>"
+          },
+          {
+            "day": "<time>",
+            "device_id": "unknown",
+            "event_id": "dismiss-text",
+            "kind": "dismissal",
+            "payload": {
+              "text": "Non chiedere più della palestra"
+            },
+            "place": null,
+            "timestamp_ms": "<time>"
+          },
+          {
+            "day": "<time>",
+            "device_id": "unknown",
+            "event_id": "dismiss-domain",
+            "kind": "dismissal",
+            "payload": {
+              "domain": "Fitness"
+            },
+            "place": null,
+            "timestamp_ms": "<time>"
+          },
+          {
+            "day": "<time>",
+            "device_id": "pc",
+            "event_id": "feedback-1",
+            "kind": "feedback",
+            "payload": {
+              "note": "ok"
+            },
+            "place": null,
+            "timestamp_ms": "<time>"
+          }
+        ],
+        "places": [
+          {
+            "id": "coop",
+            "latitude": 43.8,
+            "longitude": 11.2,
+            "name": "Coop",
+            "radius_meters": 200.0,
+            "source": "user",
+            "updated_at": "<time>",
+            "wifi_ssid": "CoopGuest"
+          },
+          {
+            "id": "ufficio",
+            "latitude": null,
+            "longitude": null,
+            "name": "Ufficio",
+            "radius_meters": 150.0,
+            "source": "user",
+            "updated_at": "<time>",
+            "wifi_ssid": null
+          },
+          {
+            "id": "auto-casa",
+            "latitude": null,
+            "longitude": null,
+            "name": "Casa",
+            "radius_meters": 120.0,
+            "source": "auto",
+            "updated_at": "<time>",
+            "wifi_ssid": "CasaNet"
+          },
+          {
+            "id": "auto-place-1",
+            "latitude": 45.07,
+            "longitude": 7.68,
+            "name": "Luogo abituale 1",
+            "radius_meters": 120.0,
+            "source": "auto",
+            "updated_at": "<time>",
+            "wifi_ssid": null
+          }
+        ],
+        "services": [
+          {
+            "domains": [],
+            "enabled": true,
+            "has_token": false,
+            "id": "casa-mcp",
+            "name": "Home Assistant",
+            "places": [],
+            "updated_at": "<time>",
+            "url": "https://casa.local/mcp"
+          },
+          {
+            "domains": [
+              "shopping"
+            ],
+            "enabled": true,
+            "has_token": true,
+            "id": "spesa-mcp",
+            "name": "Spesa",
+            "places": [
+              "Coop"
+            ],
+            "updated_at": "<time>",
+            "url": "https://spesa.local/mcp"
+          }
+        ]
+      },
+      "status": 200
+    },
+    "GET /genius/places": {
+      "body": {
+        "places": [
+          {
+            "id": "coop",
+            "latitude": 43.8,
+            "longitude": 11.2,
+            "name": "Coop",
+            "radius_meters": 200.0,
+            "source": "user",
+            "updated_at": "<time>",
+            "wifi_ssid": "CoopGuest"
+          },
+          {
+            "id": "ufficio",
+            "latitude": null,
+            "longitude": null,
+            "name": "Ufficio",
+            "radius_meters": 150.0,
+            "source": "user",
+            "updated_at": "<time>",
+            "wifi_ssid": null
+          },
+          {
+            "id": "auto-casa",
+            "latitude": null,
+            "longitude": null,
+            "name": "Casa",
+            "radius_meters": 120.0,
+            "source": "auto",
+            "updated_at": "<time>",
+            "wifi_ssid": "CasaNet"
+          },
+          {
+            "id": "auto-place-1",
+            "latitude": 45.07,
+            "longitude": 7.68,
+            "name": "Luogo abituale 1",
+            "radius_meters": 120.0,
+            "source": "auto",
+            "updated_at": "<time>",
+            "wifi_ssid": null
+          }
+        ]
+      },
+      "status": 200
+    },
+    "GET /genius/services": {
+      "body": {
+        "services": [
+          {
+            "domains": [],
+            "enabled": true,
+            "has_token": false,
+            "id": "casa-mcp",
+            "name": "Home Assistant",
+            "places": [],
+            "updated_at": "<time>",
+            "url": "https://casa.local/mcp"
+          },
+          {
+            "domains": [
+              "shopping"
+            ],
+            "enabled": true,
+            "has_token": true,
+            "id": "spesa-mcp",
+            "name": "Spesa",
+            "places": [
+              "Coop"
+            ],
+            "updated_at": "<time>",
+            "url": "https://spesa.local/mcp"
+          }
+        ]
+      },
+      "status": 200
+    },
+    "GET /health": {
+      "body": {
+        "omnesis_connected": false,
+        "service": "genius-os",
+        "status": "ok"
+      },
+      "status": 200
+    },
+    "POST /genius/distill": {
+      "body": {
+        "day": "<time>",
+        "discovered_places": [
+          {
+            "latitude": null,
+            "longitude": null,
+            "name": "Casa",
+            "place_id": "auto-casa",
+            "radius_meters": 120.0,
+            "source": "auto",
+            "wifi_ssid": "CasaNet"
+          },
+          {
+            "latitude": 45.07,
+            "longitude": 7.68,
+            "name": "Luogo abituale 1",
+            "place_id": "auto-place-1",
+            "radius_meters": 120.0,
+            "source": "auto",
+            "wifi_ssid": null
+          }
+        ],
+        "summary": "- 09:00 (Coop): Devo fare la spesa\n- 11:50: Aggiungi il latte alla spesa\n- 11:55: Accendi la luce in salotto",
+        "synced_to_omnesis": false,
+        "turns_distilled": 3
+      },
+      "status": 200
+    },
+    "POST /genius/events": {
+      "body": {
+        "accepted": 13,
+        "duplicates": 0,
+        "skipped_privacy_pause": 0
+      },
+      "status": 200
+    },
+    "POST /genius/events bare list": {
+      "body": {
+        "accepted": 1,
+        "duplicates": 0,
+        "skipped_privacy_pause": 0
+      },
+      "status": 200
+    },
+    "POST /genius/events duplicate": {
+      "body": {
+        "accepted": 0,
+        "duplicates": 1,
+        "skipped_privacy_pause": 0
+      },
+      "status": 200
+    },
+    "POST /genius/events while paused": {
+      "body": {
+        "accepted": 0,
+        "duplicates": 0,
+        "skipped_privacy_pause": 1
+      },
+      "status": 200
+    },
+    "POST /genius/places": {
+      "body": {
+        "id": "coop",
+        "latitude": 43.8,
+        "longitude": 11.2,
+        "name": "Coop",
+        "radius_meters": 200.0,
+        "source": "user",
+        "updated_at": "<time>",
+        "wifi_ssid": "CoopGuest"
+      },
+      "status": 200
+    },
+    "POST /genius/places defaults": {
+      "body": {
+        "id": "ufficio",
+        "latitude": null,
+        "longitude": null,
+        "name": "Ufficio",
+        "radius_meters": 150.0,
+        "source": "user",
+        "updated_at": "<time>",
+        "wifi_ssid": null
+      },
+      "status": 200
+    },
+    "POST /genius/privacy/pause": {
+      "body": {
+        "paused": true,
+        "paused_until_ms": "<time>"
+      },
+      "status": 200
+    },
+    "POST /genius/privacy/pause resume": {
+      "body": {
+        "paused": false,
+        "paused_until_ms": "<time>"
+      },
+      "status": 200
+    },
+    "POST /genius/services": {
+      "body": {
+        "domains": [
+          "shopping"
+        ],
+        "enabled": true,
+        "has_token": true,
+        "id": "spesa-mcp",
+        "name": "Spesa",
+        "places": [
+          "Coop"
+        ],
+        "updated_at": "<time>",
+        "url": "https://spesa.local/mcp"
+      },
+      "status": 200
+    },
+    "POST /genius/services defaults": {
+      "body": {
+        "domains": [],
+        "enabled": true,
+        "has_token": false,
+        "id": "casa-mcp",
+        "name": "Home Assistant",
+        "places": [],
+        "updated_at": "<time>",
+        "url": "https://casa.local/mcp"
+      },
+      "status": 200
+    }
+  }
+}

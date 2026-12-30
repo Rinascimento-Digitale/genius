@@ -34,11 +34,11 @@ def _parse_tz_offset(raw: Any) -> int:
     return val
 
 
-def _parse_opt_float(raw: object, field: str) -> float | None:
+def _parse_opt_float(raw: Any, field: str) -> float | None:
     if raw is None or raw == "":
         return None
     try:
-        return float(raw)  # type: ignore[arg-type]
+        return float(raw)
     except (ValueError, TypeError) as exc:
         raise ValueError(f"invalid numeric value for {field}") from exc
 

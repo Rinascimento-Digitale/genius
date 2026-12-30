@@ -10,9 +10,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Iterator
 
-DEFAULT_DB_PATH = Path(
-    os.environ.get("GENIUS_DB_PATH", Path.home() / ".local" / "share" / "genius" / "genius.db")
-)
+DEFAULT_DB_PATH = Path(os.environ.get("GENIUS_DB_PATH", Path.home() / ".local" / "share" / "genius" / "genius.db"))
 
 SCHEMA_SQL = """
 PRAGMA foreign_keys = ON;
@@ -186,7 +184,9 @@ class GeniusDB:
 
     # --- Devices ---
 
-    def upsert_device(self, device_id: str, *, kind: str = "mobile", last_place: str | None = None, last_seen_ms: int = 0) -> None:
+    def upsert_device(
+        self, device_id: str, *, kind: str = "mobile", last_place: str | None = None, last_seen_ms: int = 0
+    ) -> None:
         with self.connect() as conn:
             conn.execute(
                 """
@@ -286,7 +286,9 @@ class GeniusDB:
 
     def list_dismissals(self) -> dict[str, int]:
         with self.connect() as conn:
-            return {r["domain"]: int(r["count"]) for r in conn.execute("SELECT domain, count FROM dismissals").fetchall()}
+            return {
+                r["domain"]: int(r["count"]) for r in conn.execute("SELECT domain, count FROM dismissals").fetchall()
+            }
 
     # --- Services (MCP / external capabilities registry) ---
 
@@ -330,7 +332,11 @@ class GeniusDB:
             return self._decode_service(dict(row), include_token=False)
 
     def list_services(self, *, enabled_only: bool = False, include_token: bool = False) -> list[dict]:
-        sql = "SELECT * FROM services WHERE enabled = 1 ORDER BY name" if enabled_only else "SELECT * FROM services ORDER BY name"
+        sql = (
+            "SELECT * FROM services WHERE enabled = 1 ORDER BY name"
+            if enabled_only
+            else "SELECT * FROM services ORDER BY name"
+        )
         with self.connect() as conn:
             return [self._decode_service(dict(r), include_token=include_token) for r in conn.execute(sql).fetchall()]
 

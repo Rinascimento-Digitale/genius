@@ -122,7 +122,9 @@ class ToolRegistryCache:
                 return entry
             return None
 
-    def put(self, service_id: str, url: str, token: str | None, tools: list[dict], areas: list[str]) -> _CachedServiceEntry:
+    def put(
+        self, service_id: str, url: str, token: str | None, tools: list[dict], areas: list[str]
+    ) -> _CachedServiceEntry:
         entry = _CachedServiceEntry(
             url=url,
             token=token,
@@ -224,11 +226,7 @@ class McpHttpSession:
                 return f"Error: tool '{name}' failed"
             content = res.get("content")
             if isinstance(content, list):
-                parts = [
-                    str(c.get("text", ""))
-                    for c in content
-                    if isinstance(c, dict) and c.get("type") == "text"
-                ]
+                parts = [str(c.get("text", "")) for c in content if isinstance(c, dict) and c.get("type") == "text"]
                 if parts:
                     text = "\n".join(parts)[:MAX_TOOL_RESULT_CHARS]
                     if res.get("isError"):
@@ -278,9 +276,7 @@ def _filter_services_for_query(active_services: list[dict], text: str) -> list[d
     if not spoken:
         return active_services
     matched = [
-        svc
-        for svc in active_services
-        if not infer_service_domains(svc) or (spoken & infer_service_domains(svc))
+        svc for svc in active_services if not infer_service_domains(svc) or (spoken & infer_service_domains(svc))
     ]
     return matched or active_services
 
@@ -392,7 +388,12 @@ def _extract_fast_reply(remote_name: str, parsed_args: dict, result_text: str, l
             return vr.strip()
 
     # 2. Home Assistant action tools that succeeded
-    if remote_name in ("intent__HassTurnOff", "intent__HassTurnOn", "light__HassLightSet", "intent_script__TurnOffAllLights"):
+    if remote_name in (
+        "intent__HassTurnOff",
+        "intent__HassTurnOn",
+        "light__HassLightSet",
+        "intent_script__TurnOffAllLights",
+    ):
         if not _is_ha_action_success(result_text):
             return None
         is_it = locale.lower().startswith("it")
@@ -421,7 +422,11 @@ def _extract_fast_reply(remote_name: str, parsed_args: dict, result_text: str, l
         if remote_name == "light__HassLightSet":
             target = name_arg or area_arg
             if is_it:
-                return f"Fatto, ho regolato la luce in {area_arg}." if area_arg else (f"Fatto, ho regolato {name_arg}." if name_arg else "Fatto.")
+                return (
+                    f"Fatto, ho regolato la luce in {area_arg}."
+                    if area_arg
+                    else (f"Fatto, ho regolato {name_arg}." if name_arg else "Fatto.")
+                )
             return f"Done, adjusted {target}." if target else "Done."
     return None
 
@@ -500,7 +505,9 @@ def transcribe_audio(
     if not raw_url:
         raise ValueError("GENIUS_STT_URL is not configured")
     endpoint = _stt_endpoint(raw_url)
-    model = (stt_model if stt_model is not None else os.environ.get("GENIUS_STT_MODEL", "whisper-1")).strip() or "whisper-1"
+    model = (
+        stt_model if stt_model is not None else os.environ.get("GENIUS_STT_MODEL", "whisper-1")
+    ).strip() or "whisper-1"
     api_key = (stt_api_key if stt_api_key is not None else os.environ.get("GENIUS_STT_API_KEY", "")).strip() or None
     language = locale.split("-")[0].split("_")[0].strip().lower() or "it"
 
@@ -701,9 +708,7 @@ def run_turn(
     try:
         # 1. Domain-narrow services and load tools from cache (lazy MCP connect on actual call!)
         candidate_services = _filter_services_for_query(ctx["active_services"], text)
-        token_by_id = {
-            s["id"]: s.get("token") for s in engine.db.list_services(enabled_only=True, include_token=True)
-        }
+        token_by_id = {s["id"]: s.get("token") for s in engine.db.list_services(enabled_only=True, include_token=True)}
 
         for idx, svc in enumerate(candidate_services, start=1):
             svc_id = svc["id"]

@@ -11,13 +11,37 @@ def _ts(year: int, month: int, day: int, hour: int, minute: int = 0) -> int:
 
 def test_discover_home_and_recurring_gps_without_duplicates():
     visits = [
-        {"timestamp_ms": _ts(2026, 12, 18, 23, 15), "place": None, "payload": {"wifi_ssid": "HomeNet", "latitude": 43.7700, "longitude": 11.2500}},
-        {"timestamp_ms": _ts(2026, 12, 20, 1, 10), "place": None, "payload": {"wifi_ssid": "HomeNet", "latitude": 43.7701, "longitude": 11.2501}},
-        {"timestamp_ms": _ts(2026, 12, 20, 22, 45), "place": None, "payload": {"wifi_ssid": "HomeNet", "latitude": 43.7700, "longitude": 11.2500}},
+        {
+            "timestamp_ms": _ts(2026, 12, 18, 23, 15),
+            "place": None,
+            "payload": {"wifi_ssid": "HomeNet", "latitude": 43.7700, "longitude": 11.2500},
+        },
+        {
+            "timestamp_ms": _ts(2026, 12, 20, 1, 10),
+            "place": None,
+            "payload": {"wifi_ssid": "HomeNet", "latitude": 43.7701, "longitude": 11.2501},
+        },
+        {
+            "timestamp_ms": _ts(2026, 12, 20, 22, 45),
+            "place": None,
+            "payload": {"wifi_ssid": "HomeNet", "latitude": 43.7700, "longitude": 11.2500},
+        },
         # Distinct GPS spot across 3 days
-        {"timestamp_ms": _ts(2026, 12, 18, 17, 30), "place": None, "payload": {"latitude": 43.7900, "longitude": 11.2700}},
-        {"timestamp_ms": _ts(2026, 12, 19, 18, 0), "place": None, "payload": {"latitude": 43.7901, "longitude": 11.2701}},
-        {"timestamp_ms": _ts(2026, 12, 21, 17, 45), "place": None, "payload": {"latitude": 43.7900, "longitude": 11.2700}},
+        {
+            "timestamp_ms": _ts(2026, 12, 18, 17, 30),
+            "place": None,
+            "payload": {"latitude": 43.7900, "longitude": 11.2700},
+        },
+        {
+            "timestamp_ms": _ts(2026, 12, 19, 18, 0),
+            "place": None,
+            "payload": {"latitude": 43.7901, "longitude": 11.2701},
+        },
+        {
+            "timestamp_ms": _ts(2026, 12, 21, 17, 45),
+            "place": None,
+            "payload": {"latitude": 43.7900, "longitude": 11.2700},
+        },
     ]
     found = discover_new_places(visits, existing_places=[], enable_osm=False)
     names = [p["name"] for p in found]

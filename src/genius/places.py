@@ -173,9 +173,7 @@ def discover_new_places(
 
     auto_idx = sum(1 for p in known if str(p.get("id") or p.get("place_id") or "").startswith("auto-place-")) + 1
     for cl in clusters:
-        distinct_days = {
-            datetime.fromtimestamp(ev["timestamp_ms"] / 1000.0, tz=tz).date().isoformat() for ev in cl
-        }
+        distinct_days = {datetime.fromtimestamp(ev["timestamp_ms"] / 1000.0, tz=tz).date().isoformat() for ev in cl}
         if len(distinct_days) < MIN_DAYS_FOR_PLACE:
             continue
         avg_lat = sum(float(ev["payload"]["latitude"]) for ev in cl) / len(cl)

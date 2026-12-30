@@ -30,8 +30,22 @@ def test_quiet_hours():
 
 def test_capability_router_place_and_intent_wakeup():
     services = [
-        {"id": "ha-mcp", "name": "Home Assistant", "url": "https://ha.local/mcp", "places": ["Casa"], "domains": ["home"], "enabled": True},
-        {"id": "spesa-mcp", "name": "Spesa", "url": "https://spesa.local/mcp", "places": ["Casa", "Coop", "Lidl"], "domains": ["shopping"], "enabled": True},
+        {
+            "id": "ha-mcp",
+            "name": "Home Assistant",
+            "url": "https://ha.local/mcp",
+            "places": ["Casa"],
+            "domains": ["home"],
+            "enabled": True,
+        },
+        {
+            "id": "spesa-mcp",
+            "name": "Spesa",
+            "url": "https://spesa.local/mcp",
+            "places": ["Casa", "Coop", "Lidl"],
+            "domains": ["shopping"],
+            "enabled": True,
+        },
     ]
     at_coop = select_services(services, current_place="Coop", query="Cosa manca?")
     assert [s["id"] for s in at_coop] == ["spesa-mcp"]

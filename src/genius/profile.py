@@ -11,8 +11,30 @@ MAX_DISMISSALS = 2
 HALF_LIFE_MS = 30.0 * 24.0 * 60.0 * 60.0 * 1000.0  # 30 days
 
 DOMAIN_KEYWORDS: dict[str, list[str]] = {
-    "shopping": ["spesa", "supermercato", "coop", "lidl", "carrello", "volantin", "offert", "comprare", "cassa", "scont"],
-    "home": ["luce", "luci", "tapparell", "climatizzat", "riscaldament", "termostat", "casa", "allarme", "salotto", "cucina"],
+    "shopping": [
+        "spesa",
+        "supermercato",
+        "coop",
+        "lidl",
+        "carrello",
+        "volantin",
+        "offert",
+        "comprare",
+        "cassa",
+        "scont",
+    ],
+    "home": [
+        "luce",
+        "luci",
+        "tapparell",
+        "climatizzat",
+        "riscaldament",
+        "termostat",
+        "casa",
+        "allarme",
+        "salotto",
+        "cucina",
+    ],
     "dining": ["cena", "pranzo", "ristorant", "pizzer", "prenot", "trattor", "osteria"],
     "work": ["riunion", "ufficio", "cliente", "fabbrica", "ordine", "fornitor", "mail", "progetto"],
     "fitness": ["palestra", "corsa", "allenament", "camminat", "nuoto", "sport"],
@@ -39,11 +61,7 @@ def decayed_score(score: float, last_used_ms: int, now_ms: int) -> float:
 
 def detect_domains(text: str, place: str | None = None) -> set[str]:
     haystack = f"{text.lower()} {(place or '').lower()}"
-    return {
-        domain
-        for domain, keywords in DOMAIN_KEYWORDS.items()
-        if any(kw in haystack for kw in keywords)
-    }
+    return {domain for domain, keywords in DOMAIN_KEYWORDS.items() if any(kw in haystack for kw in keywords)}
 
 
 def is_dismissal(text: str) -> bool:

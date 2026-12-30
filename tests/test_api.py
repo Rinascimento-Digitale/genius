@@ -19,7 +19,13 @@ def test_http_endpoints_end_to_end(tmp_path: Path):
         assert p.status_code == 200
         s = client.post(
             "/genius/services",
-            json={"id": "spesa-mcp", "name": "Spesa", "url": "https://spesa.local/mcp", "domains": ["shopping"], "places": ["Coop"]},
+            json={
+                "id": "spesa-mcp",
+                "name": "Spesa",
+                "url": "https://spesa.local/mcp",
+                "domains": ["shopping"],
+                "places": ["Coop"],
+            },
         )
         assert s.status_code == 200
 
@@ -63,7 +69,12 @@ def test_http_endpoints_end_to_end(tmp_path: Path):
 
         # Malformed inputs return 400 instead of 500
         assert client.get("/genius/context", params={"lat": "not-a-float"}).status_code == 400
-        assert client.post("/genius/services", json={"id": "x", "name": "X", "url": "https://x.local", "domains": "bad"}).status_code == 400
+        assert (
+            client.post(
+                "/genius/services", json={"id": "x", "name": "X", "url": "https://x.local", "domains": "bad"}
+            ).status_code
+            == 400
+        )
 
         # POST /mcp responds 200 directly without 307 redirect
         mcp_resp = client.post(
@@ -74,7 +85,11 @@ def test_http_endpoints_end_to_end(tmp_path: Path):
                 "jsonrpc": "2.0",
                 "id": 1,
                 "method": "initialize",
-                "params": {"protocolVersion": "2025-03-26", "capabilities": {}, "clientInfo": {"name": "test", "version": "1.0"}},
+                "params": {
+                    "protocolVersion": "2025-03-26",
+                    "capabilities": {},
+                    "clientInfo": {"name": "test", "version": "1.0"},
+                },
             },
         )
         assert mcp_resp.status_code == 200

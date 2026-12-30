@@ -27,7 +27,13 @@ def test_idempotent_ingestion_and_multi_device_context(tmp_path: Path):
     engine = GeniusEngine(db, omnesis=omnesis)
 
     db.upsert_place(place_id="casa", name="Casa", wifi_ssid="HomeNet")
-    db.upsert_service(service_id="spesa-mcp", name="Spesa", url="https://spesa.local/mcp", domains=["shopping"], places=["Casa", "Coop"])
+    db.upsert_service(
+        service_id="spesa-mcp",
+        name="Spesa",
+        url="https://spesa.local/mcp",
+        domains=["shopping"],
+        places=["Casa", "Coop"],
+    )
 
     t1 = int(datetime(2026, 12, 21, 10, 0, tzinfo=timezone.utc).timestamp() * 1000)
     t2 = int(datetime(2026, 12, 21, 12, 0, tzinfo=timezone.utc).timestamp() * 1000)

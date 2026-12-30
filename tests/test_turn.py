@@ -61,7 +61,9 @@ def test_run_turn_orchestrates_mcp_tool_and_records_memory(tmp_path: Path):
                     json={
                         "jsonrpc": "2.0",
                         "id": body["id"],
-                        "result": {"content": [{"type": "text", "text": '{"voice_response":"Prendi avocado e banane."}'}]},
+                        "result": {
+                            "content": [{"type": "text", "text": '{"voice_response":"Prendi avocado e banane."}'}]
+                        },
                     },
                 )
         if str(request.url) == "https://llm.local/v1/chat/completions":
@@ -116,18 +118,35 @@ def test_run_turn_orchestrates_mcp_tool_and_records_memory(tmp_path: Path):
     assert turns[0]["payload"]["assistant_text"] == "Prendi avocado e banane."
 
 
-
 def _fake_ha_tools() -> list[dict]:
     base = [
-        {"name": "homeassistant__GetLiveContext", "description": "Get context", "inputSchema": {"type": "object", "properties": {}}},
+        {
+            "name": "homeassistant__GetLiveContext",
+            "description": "Get context",
+            "inputSchema": {"type": "object", "properties": {}},
+        },
         {"name": "intent__HassTurnOn", "description": "Turn on", "inputSchema": {"type": "object", "properties": {}}},
         {"name": "intent__HassTurnOff", "description": "Turn off", "inputSchema": {"type": "object", "properties": {}}},
-        {"name": "light__HassLightSet", "description": "Set light", "inputSchema": {"type": "object", "properties": {}}},
-        {"name": "intent_script__TurnOffAllLights", "description": "Off all", "inputSchema": {"type": "object", "properties": {}}},
-        {"name": "climate__HassClimateSetTemperature", "description": "Set temp", "inputSchema": {"type": "object", "properties": {}}},
+        {
+            "name": "light__HassLightSet",
+            "description": "Set light",
+            "inputSchema": {"type": "object", "properties": {}},
+        },
+        {
+            "name": "intent_script__TurnOffAllLights",
+            "description": "Off all",
+            "inputSchema": {"type": "object", "properties": {}},
+        },
+        {
+            "name": "climate__HassClimateSetTemperature",
+            "description": "Set temp",
+            "inputSchema": {"type": "object", "properties": {}},
+        },
     ]
     for i in range(10):
-        base.append({"name": f"extra__Tool{i}", "description": "Extra", "inputSchema": {"type": "object", "properties": {}}})
+        base.append(
+            {"name": f"extra__Tool{i}", "description": "Extra", "inputSchema": {"type": "object", "properties": {}}}
+        )
     return base
 
 
@@ -162,12 +181,16 @@ def test_fast_path_and_tool_cache_for_home_assistant(tmp_path: Path):
             body = json.loads(request.content.decode())
             method = body.get("method")
             if method == "initialize":
-                return httpx.Response(200, headers={"Mcp-Session-Id": "ha-1"}, json={"jsonrpc": "2.0", "id": body["id"], "result": {}})
+                return httpx.Response(
+                    200, headers={"Mcp-Session-Id": "ha-1"}, json={"jsonrpc": "2.0", "id": body["id"], "result": {}}
+                )
             if method == "notifications/initialized":
                 return httpx.Response(202)
             if method == "tools/list":
                 counts["tools_list"] += 1
-                return httpx.Response(200, json={"jsonrpc": "2.0", "id": body["id"], "result": {"tools": _fake_ha_tools()}})
+                return httpx.Response(
+                    200, json={"jsonrpc": "2.0", "id": body["id"], "result": {"tools": _fake_ha_tools()}}
+                )
             if method == "tools/call":
                 tname = body["params"]["name"]
                 if tname == "homeassistant__GetLiveContext":
@@ -190,12 +213,20 @@ def test_fast_path_and_tool_cache_for_home_assistant(tmp_path: Path):
                     counts["turn_off_args"] = body["params"]["arguments"]
                     return httpx.Response(
                         200,
-                        json={"jsonrpc": "2.0", "id": body["id"], "result": {"content": [{"type": "text", "text": '{"success": true}'}]}},
+                        json={
+                            "jsonrpc": "2.0",
+                            "id": body["id"],
+                            "result": {"content": [{"type": "text", "text": '{"success": true}'}]},
+                        },
                     )
                 if tname == "light__HassLightSet":
                     return httpx.Response(
                         200,
-                        json={"jsonrpc": "2.0", "id": body["id"], "result": {"content": [{"type": "text", "text": '{"success": true}'}]}},
+                        json={
+                            "jsonrpc": "2.0",
+                            "id": body["id"],
+                            "result": {"content": [{"type": "text", "text": '{"success": true}'}]},
+                        },
                     )
         if str(request.url) == "https://llm.local/v1/chat/completions":
             counts["llm"] += 1
@@ -263,7 +294,6 @@ def test_fast_path_and_tool_cache_for_home_assistant(tmp_path: Path):
     assert counts["llm_tool_count"] == 5  # pruned from 16 tools to HA_LIGHT_SWITCH_TOOLS
 
 
-
 def test_run_audio_turn_transcribes_and_executes_fast_path(tmp_path: Path):
     db = GeniusDB(tmp_path / "audio_turn.db")
     db.upsert_service(
@@ -287,22 +317,38 @@ def test_run_audio_turn_transcribes_and_executes_fast_path(tmp_path: Path):
             body = json.loads(request.content.decode())
             method = body.get("method")
             if method == "initialize":
-                return httpx.Response(200, headers={"Mcp-Session-Id": "ha-2"}, json={"jsonrpc": "2.0", "id": body["id"], "result": {}})
+                return httpx.Response(
+                    200, headers={"Mcp-Session-Id": "ha-2"}, json={"jsonrpc": "2.0", "id": body["id"], "result": {}}
+                )
             if method == "notifications/initialized":
                 return httpx.Response(202)
             if method == "tools/list":
-                return httpx.Response(200, json={"jsonrpc": "2.0", "id": body["id"], "result": {"tools": _fake_ha_tools()}})
+                return httpx.Response(
+                    200, json={"jsonrpc": "2.0", "id": body["id"], "result": {"tools": _fake_ha_tools()}}
+                )
             if method == "tools/call":
                 tname = body["params"]["name"]
                 if tname == "homeassistant__GetLiveContext":
                     return httpx.Response(
                         200,
-                        json={"jsonrpc": "2.0", "id": body["id"], "result": {"content": [{"type": "text", "text": '{"result": "- names: Office\\n  areas: ufficio"}'}]}},
+                        json={
+                            "jsonrpc": "2.0",
+                            "id": body["id"],
+                            "result": {
+                                "content": [
+                                    {"type": "text", "text": '{"result": "- names: Office\\n  areas: ufficio"}'}
+                                ]
+                            },
+                        },
                     )
                 if tname == "intent__HassTurnOff":
                     return httpx.Response(
                         200,
-                        json={"jsonrpc": "2.0", "id": body["id"], "result": {"content": [{"type": "text", "text": '{"success": true}'}]}},
+                        json={
+                            "jsonrpc": "2.0",
+                            "id": body["id"],
+                            "result": {"content": [{"type": "text", "text": '{"success": true}'}]},
+                        },
                     )
         raise AssertionError(f"Unexpected request: {request.method} {request.url}")
 
@@ -381,22 +427,38 @@ def test_recent_turns_stay_in_user_context_not_toolless_assistant_history(tmp_pa
             body = json.loads(request.content.decode())
             method = body.get("method")
             if method == "initialize":
-                return httpx.Response(200, headers={"Mcp-Session-Id": "ha-3"}, json={"jsonrpc": "2.0", "id": body["id"], "result": {}})
+                return httpx.Response(
+                    200, headers={"Mcp-Session-Id": "ha-3"}, json={"jsonrpc": "2.0", "id": body["id"], "result": {}}
+                )
             if method == "notifications/initialized":
                 return httpx.Response(202)
             if method == "tools/list":
-                return httpx.Response(200, json={"jsonrpc": "2.0", "id": body["id"], "result": {"tools": _fake_ha_tools()}})
+                return httpx.Response(
+                    200, json={"jsonrpc": "2.0", "id": body["id"], "result": {"tools": _fake_ha_tools()}}
+                )
             if method == "tools/call":
                 tname = body["params"]["name"]
                 if tname == "homeassistant__GetLiveContext":
                     return httpx.Response(
                         200,
-                        json={"jsonrpc": "2.0", "id": body["id"], "result": {"content": [{"type": "text", "text": '{"result": "- names: Living\\n  areas: salotto"}'}]}},
+                        json={
+                            "jsonrpc": "2.0",
+                            "id": body["id"],
+                            "result": {
+                                "content": [
+                                    {"type": "text", "text": '{"result": "- names: Living\\n  areas: salotto"}'}
+                                ]
+                            },
+                        },
                     )
                 if tname == "light__HassLightSet":
                     return httpx.Response(
                         200,
-                        json={"jsonrpc": "2.0", "id": body["id"], "result": {"content": [{"type": "text", "text": '{"success": true}'}]}},
+                        json={
+                            "jsonrpc": "2.0",
+                            "id": body["id"],
+                            "result": {"content": [{"type": "text", "text": '{"success": true}'}]},
+                        },
                     )
         if str(request.url) == "https://llm.local/v1/chat/completions":
             body = json.loads(request.content.decode())
